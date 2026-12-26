@@ -12,7 +12,7 @@ function session(req){const c=(req.headers.cookie||'').split(';').map(x=>x.trim(
 async function route(req,res){const u=new URL(req.url,'http://localhost'),p=u.pathname,m=req.method;
 if(m==='GET'&&p==='/')return res.writeHead(200,{'content-type':'text/html'}).end(fs.readFileSync(path.join(__dirname,'public/index.html')));
 if(m==='GET'&&p==='/admin')return res.writeHead(200,{'content-type':'text/html','cache-control':'no-store'}).end(fs.readFileSync(path.join(__dirname,'public/admin.html')));
-if(m==='GET'&&p==='/api/health')return send(res,200,{ok:true,database:!!pool});
+if(m==='GET'&&p==='/api/health'){if(!pool)return send(res,503,{ok:false,database:false,error:'DATABASE_URL is missing.'});await pool.query('SELECT 1');return send(res,200,{ok:true,database:true})}
 if(m==='GET'&&p.startsWith('/img/')&&/^\/img\/[\w-]+\.jpg$/.test(p))return fs.readFile(path.join(__dirname,'public',p),(e,d)=>e?res.writeHead(404).end():res.writeHead(200,{'content-type':'image/jpeg'}).end(d));
 if(p.startsWith('/api/')&&!pool)return send(res,503,{error:'Add DATABASE_URL in Render environment settings.'});
 if(m==='GET'&&p==='/api/products'){const st=await stocks();return send(res,200,{products:P.map(x=>({...x,stock:st[x.id]||x.stock})),online:!!(KEY&&SECRET),cod:COD_ENABLED==='true'})}
