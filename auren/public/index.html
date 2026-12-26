@@ -20,16 +20,40 @@ svg{display:block;width:100%}.card svg{transition:transform .4s}.card:hover svg{
 dialog{width:min(580px,94vw);border:2px solid var(--ink);border-radius:24px;background:var(--paper);color:var(--ink)}dialog[open]{animation:rise .35s}dialog::backdrop{background:#141218bb}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.7rem 0}form input{width:100%;margin-bottom:.5rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--ink:#171714;--paper:#f1eee7;--blue:#263c53;--pink:#b9a58c;--butter:#d7cbb6;--muted:#77736b}
+body{background:var(--paper);color:var(--ink);font-family:'Bricolage Grotesque',Arial,sans-serif}
+h1,h2,.logo{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.045em}
+nav{position:sticky;top:0;background:#f1eee7ee;backdrop-filter:blur(18px);border:0;border-bottom:1px solid #17171422;padding:18px 5vw;gap:28px}
+.logo{font-family:Georgia,serif;font-size:25px;letter-spacing:.22em;font-weight:600}nav a:not(.logo){font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+nav button{background:#171714;color:#f1eee7;border:1px solid #171714;border-radius:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+header{position:relative;min-height:calc(100vh - 70px);padding:7vh 7vw;grid-template-columns:1fr 1.1fr;background:#171714;color:#f1eee7;overflow:hidden}
+header:before{content:'AUREN';position:absolute;font:clamp(8rem,25vw,25rem)/.8 Georgia,serif;letter-spacing:-.08em;color:#ffffff08;left:1vw;bottom:-.08em;pointer-events:none}
+header>div:first-child{position:relative;z-index:1;align-self:center}header h1{font-size:clamp(3.4rem,8vw,8.8rem);line-height:.88;letter-spacing:-.075em}
+header h1 span{animation:editorialRise .9s cubic-bezier(.2,.8,.2,1) both}header h1 span:nth-child(2){animation-delay:.14s}header h1 span:nth-child(3){animation-delay:.28s}
+@keyframes editorialRise{from{opacity:0;transform:translateY(55px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+header p{max-width:330px;color:#c9c3b8;font-size:14px;letter-spacing:.05em;margin:28px 0}header .btn{display:inline-block;border:1px solid #e7dfd2;background:#e7dfd2;color:#171714!important;border-radius:0;padding:15px 24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#hero{max-width:610px;position:relative;z-index:1}#hero .spin{filter:drop-shadow(0 35px 35px #0005)}#hero .turn>div{background:transparent!important;border-radius:0}
+.tape{background:#d8cdbb;color:#171714;border:0;padding:13px 0;font:11px Arial,sans-serif;letter-spacing:.2em}
+section,footer{padding:100px 7vw}#shop{background:#f1eee7}#shop h2{font-size:clamp(2.5rem,5vw,5rem);margin-bottom:30px}
+#filters{display:flex;flex-wrap:wrap;gap:9px}#filters>*{border:1px solid #17171430;background:transparent;border-radius:0;padding:12px 14px;font-size:12px;letter-spacing:.04em}
+#grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:35px}.card{background:#e4ded3!important;border:0;border-radius:0;padding:0 0 18px;box-shadow:none!important;animation:cardIn .7s both;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.card:nth-child(3n+2),.card:nth-child(3n){background:#e4ded3!important}@keyframes cardIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}.card:hover{transform:translateY(-8px)!important;box-shadow:none!important}
+.card .pic{border-radius:0;background:#e9e5dc;aspect-ratio:4/5;padding:12px}.card .pic img,.card .pic svg{background:transparent;object-fit:contain}.card p{padding:0 18px;margin:15px 0 0;font-size:14px;line-height:1.8;letter-spacing:.02em}.card p small{color:#77736b;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+#about{background:#d9d0c2;color:#171714;min-height:390px;display:flex;flex-direction:column;justify-content:center}#about h2{font-size:clamp(2.8rem,7vw,6rem);max-width:900px}#about p{max-width:560px;color:#5d584f;font-size:15px}
+footer{background:#171714;color:#f1eee7}footer h2{font-size:clamp(2.5rem,6vw,5rem)}footer input,footer button{border-radius:0;border:1px solid #e9e3d9;background:transparent;color:#f1eee7;padding:13px}footer button{background:#e9e3d9;color:#171714}
+dialog{border:1px solid #171714;border-radius:0;background:#f1eee7}dialog button{border-radius:0}#pics .spin{background:#e4ded3}.reveal{transform:translateY(38px);transition:opacity .9s,transform .9s}
+@media(max-width:700px){nav{gap:13px;padding:13px 4vw}nav a:not(.logo){font-size:9px;letter-spacing:.08em}.logo{font-size:20px}header{grid-template-columns:1fr;min-height:auto;padding:72px 7vw 42px;gap:30px}header h1{font-size:clamp(3.3rem,17vw,6rem)}#hero{max-width:390px;width:88%;margin:0 auto}section,footer{padding:68px 5vw}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding-bottom:12px}.card p{font-size:12px;padding:0 10px}#filters>*{font-size:11px;padding:9px;flex:1 1 42%}}
+@media(prefers-reduced-motion:reduce){header h1 span,.card{animation:none!important}}
 </style></head><body>
-<nav><a class="logo" href="#">AUREN</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><button id="bag">Bag (0)</button></nav>
-<header><div><h1><span>DREAM.</span><span>CREATE.</span><span>EVOLVE.</span></h1><p>Oversized tees with graphics made to be noticed.</p><a class="btn solid" style="color:var(--ink);display:inline-block" href="#shop">Shop the drop</a></div><div id="hero"><div></div></div></header>
+<nav><a class="logo" href="#">AUREN</a><a href="#shop">Collections</a><a href="#about">Our story</a><a href="#contact">Contact</a><button id="bag">Bag (0)</button></nav>
+<header><div><p style="font-size:10px;letter-spacing:.24em;color:#c9bda9">THE NEW AUREN COLLECTION · 2026</p><h1><span>DRESS</span><span>THE</span><span>FEELING.</span></h1><p>Quiet confidence. Distinctive graphics. Oversized essentials made to feel like you.</p><a class="btn" href="#shop">Explore the collection&nbsp; ↗</a></div><div id="hero"><div></div></div></header>
 <div class="tape" aria-hidden="true"><div></div></div>
 <section id="shop"><h2>Pick your mood</h2><div id="filters">
 <input id="q" placeholder="Search" aria-label="Search"><select id="col" aria-label="Collection"></select><select id="clr" aria-label="Colour"></select><select id="sz" aria-label="Size"></select>
 <select id="max" aria-label="Price"><option value="">Any price</option><option value="1500">Up to ₹1500</option><option value="1700">Up to ₹1700</option></select>
 <select id="av" aria-label="Availability"><option value="">All stock</option><option value="1">In stock</option></select>
 <select id="sort" aria-label="Sort"><option value="new">New arrivals</option><option value="best">Best sellers</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div><div id="grid">Loading…</div></section>
-<section id="about" class="reveal"><h2>Style is an expression of individuality.</h2><p>AUREN is streetwear built around individuality, confidence and self-expression. Wear the version of you that is still becoming.</p></section>
+<section id="about" class="reveal"><p style="font-size:10px;letter-spacing:.2em">NOT MADE TO BLEND IN</p><h2>Style is not what you wear. It is what you feel.</h2><p>AUREN brings together expressive graphics and considered everyday silhouettes. Designed for the ones who make their own meaning.</p></section>
 <footer id="contact" class="reveal"><h2>Get the next drop</h2><form id="news" class="row"><input type="email" required placeholder="Email" aria-label="Email" style="width:auto"><button>Subscribe</button><span role="status"></span></form></footer>
 <dialog id="dlg"><form method="dialog"><button>Close</button></form><div id="body"></div></dialog>
 <script>
