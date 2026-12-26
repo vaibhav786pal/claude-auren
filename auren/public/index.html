@@ -71,7 +71,25 @@ Object.assign(ART,{
 AU10:f=>[0,1,2].map(i=>`<path d="M26 ${44+i*7}h48" stroke="${['#ff5ca8','#2b2bff','#e8a400'][i]}" stroke-width="4"/>`).join('')+txt(76,9,'AUREN',f),
 AU11:f=>`<path d="M33 60a17 17 0 0 1 34 0Z" fill="#ff7a3d"/>`+[64,69,74].map(y=>`<path d="M33 ${y}h34" stroke="#ff5ca8" stroke-width="2"/>`).join('')+txt(84,6,'AUREN',f),
 AU12:f=>[...Array(16)].map((_,i)=>(i+(i>>2))%2?'':`<rect x="${34+i%4*8}" y="${38+(i>>2)*8}" width="8" height="8" fill="${f}"/>`).join('')+txt(80,8,'AUREN',f)});
-const tee=(c,back,id='AU01')=>{if(+id.slice(2)>5&&+id.slice(2)<10)return`<img loading="lazy" src="/img/${id}-${back?'b':'f'}.jpg" alt="${id} ${back?'back':'front'}">`;const f=['Black','Cobalt','Navy'].includes(c)?'#fff':'#17151c';return`<svg viewBox="0 0 100 110" role="img" aria-label="${c} tee ${back?'back':'front'}"><path fill="${HEX[c]}" stroke="#141218" stroke-width="1" d="M32 15L8 28l7 26 11-4v46h48V50l11 4 7-26-24-13Q50 ${back?19:29} 32 15Z"/>${back?txt(42,7,'AUREN',f):(+id.slice(2)<10?txt(30,4,'AUREN',f):'')+(ART[id]?.(f)??'')}</svg>`};
+
+const ARTBACK={
+AU13:f=>'<circle cx="50" cy="48" r="18" fill="none" stroke="'+f+'" stroke-width="2"/><path d="M50 8V25M50 71V94M10 48H27M73 48H90M22 20L34 32M66 64L78 76M78 20L66 32M34 64L22 76" stroke="'+f+'" stroke-width="2"/>'+txt(91,4,'SOLAR REVERIE',f),
+AU14:f=>Array.from({length:15},(_,i)=>{let x=12+(i*19)%76,y=14+(i*29)%80;return '<path d="M'+x+' '+(y-5)+'l2.5 4 4.5 1-4.5 2-2.5 4-2.5-4-4.5-2 4.5-1Z" fill="'+f+'"/>'}).join(''),
+AU15:f=>'<path d="M0 67Q20 55 40 67T80 67T120 67V110H0Z" fill="#397273"/><path d="M0 75Q20 65 40 75T80 75T120 75" fill="none" stroke="#e7d6b6" stroke-width="2"/>'+txt(27,7,'KISSED',f)+txt(39,7,'REGRETTED',f)+txt(51,7,'REPEATED',f),
+AU16:f=>'<path d="M8 55L28 25 39 45 57 12 90 49 70 88 43 72 24 92Z" fill="#c65d34"/>'+txt(46,10,'BREAK',f)+txt(60,8,'THE RULES',f),
+AU17:f=>'<path d="M10 20Q50 2 90 20L78 84Q50 103 22 84Z" fill="none" stroke="#98594d" stroke-width="2"/>'+txt(45,9,'THIS IS',f)+txt(60,11,'NOT AI',f),
+AU18:f=>'<path d="M50 80C20 61 24 40 39 40C45 40 48 46 50 50C54 40 75 37 78 53C80 65 63 75 50 80Z" fill="#927c9c"/>'+txt(32,7,'LOVE OF MY',f)+txt(45,8,'LIFE',f)
+};
+Object.assign(ART,{
+AU13:f=>'<path d="M50 20L56 39 75 45 56 51 50 70 44 51 25 45 44 39Z" fill="none" stroke="'+f+'" stroke-width="2"/>'+txt(83,6,'AUREN',f),
+AU14:f=>'<path d="M50 15l5 12 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="none" stroke="'+f+'" stroke-width="2"/>'+txt(80,6,'AUREN',f),
+AU15:f=>txt(76,5,'AUREN',f),
+AU16:f=>'<circle cx="50" cy="42" r="11" fill="none" stroke="'+f+'" stroke-width="2"/>'+txt(78,6,'AUREN',f),
+AU17:f=>'<path d="M50 25l5 12 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="none" stroke="'+f+'" stroke-width="2"/>'+txt(82,6,'AUREN',f),
+AU18:f=>'<path d="M50 26C35 13 23 33 50 56C77 33 65 13 50 26Z" fill="none" stroke="'+f+'" stroke-width="2"/>'+txt(80,5,'AUREN',f)
+});
+
+const tee=(c,back,id='AU01')=>{if(+id.slice(2)>5&&+id.slice(2)<10)return`<img loading="lazy" src="/img/${id}-${back?'b':'f'}.jpg" alt="${id} ${back?'back':'front'}">`;const f=['Black','Cobalt','Navy'].includes(c)?'#fff':'#17151c';return`<svg viewBox="0 0 100 110" role="img" aria-label="${c} tee ${back?'back':'front'}"><path fill="${HEX[c]}" stroke="#141218" stroke-width="1" d="M32 15L8 28l7 26 11-4v46h48V50l11 4 7-26-24-13Q50 ${back?19:29} 32 15Z"/>${back?(ARTBACK[id]?.(f)??txt(42,7,'AUREN',f)):(+id.slice(2)<10?txt(30,4,'AUREN',f):'')+(ART[id]?.(f)??'')}</svg>`};
 const spin=(c,id)=>`<div class="spin"><div class="turn"><div>${tee(c,0,id)}</div><div class="rear">${tee(c,1,id)}</div></div></div>`;
 const api=async(u,b)=>{const r=await fetch(u,b&&{method:'POST',body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);return d};
 const store=()=>{const b=$('#bag');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');try{localStorage.cart=JSON.stringify(cart)}catch{}$('#bag').textContent=`Bag (${cart.reduce((a,l)=>a+l.qty,0)})`};
