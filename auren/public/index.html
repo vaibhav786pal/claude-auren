@@ -11,7 +11,7 @@ nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:1rem;align-i
 .bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.35) rotate(-8deg);background:var(--butter)}}
 header{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;min-height:82vh;padding:3rem 4vw;background:var(--blue);color:#fff}
 h1{font-size:clamp(2.6rem,9vw,7rem);margin:0}h1 span{display:block;animation:rise .8s backwards}h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.3s}@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(4deg)}}
-#hero{perspective:800px;max-width:520px;width:100%;margin:auto}#hero div{transition:transform .2s}#hero svg{width:100%;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 30px 20px #0006)}@keyframes float{50%{transform:translateY(-22px) rotate(3deg)}}
+#hero{perspective:800px;max-width:520px;width:100%;margin:auto}#hero div{transition:transform .2s}.spin{perspective:1100px;touch-action:pan-y;cursor:grab}.turn{display:grid;transform-style:preserve-3d;aspect-ratio:1}.turn>div{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:28px;overflow:hidden}.rear{transform:rotateY(180deg)}#hero .turn{filter:none}img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#e9e8e6}.pic{display:grid;aspect-ratio:1;border-radius:16px;overflow:hidden}.pic>div{grid-area:1/1;display:grid;min-height:0;transition:opacity .4s}.bk{opacity:0}.card:hover .bk{opacity:1}.card:hover .pic>div:first-child{opacity:0}#pics.big{overflow:auto}#pics.big .spin{width:180%}@keyframes float{50%{transform:translateY(-22px) rotate(3deg)}}
 .tape{overflow:hidden;white-space:nowrap;background:var(--butter);border-block:2px solid var(--ink);padding:.7rem;font:900 1.1rem Unbounded,sans-serif}.tape div{display:inline-block;animation:run 18s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
 section,footer{padding:4rem 4vw}#filters,#grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#filters>*{width:100%;min-width:0}#grid{gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:2rem}
 .card{border-radius:24px;padding:1rem;text-align:left;background:var(--butter);animation:rise .6s backwards}.card:nth-child(3n+2){background:var(--pink)}.card:nth-child(3n){background:#b9f0ff}.card:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:8px 8px 0 var(--ink)}
@@ -34,16 +34,21 @@ dialog{width:min(580px,94vw);border:2px solid var(--ink);border-radius:24px;back
 <dialog id="dlg"><form method="dialog"><button>Close</button></form><div id="body"></div></dialog>
 <script>
 const $=s=>document.querySelector(s),money=n=>'₹'+n.toLocaleString('en-IN'),S=['S','M','L','XL','XXL'];
-const HEX={Black:'#17151c',Cobalt:'#2b2bff',Butter:'#ffe45c',Lilac:'#c9b6ff',Pink:'#ff5ca8'};
+const HEX={Navy:'#14213d','Sky Blue':'#7f9fc6',Cream:'#f1eadb',Black:'#17151c',Cobalt:'#2b2bff',Butter:'#ffe45c',Lilac:'#c9b6ff',Pink:'#ff5ca8'};
 let P=[],cfg={},cart=[];try{cart=JSON.parse(localStorage.cart||'[]')}catch{}
 const txt=(y,s,t,f)=>`<text x="50" y="${y}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="${s}" fill="${f}">${t}</text>`;
 const ART={
 AU01:f=>`<circle cx="50" cy="52" r="12" fill="#ff5ca8"/><ellipse cx="50" cy="52" rx="22" ry="6" fill="none" stroke="${f}" stroke-width="2" transform="rotate(-20 50 52)"/>`+txt(78,5,'ORBIT CLUB',f),
-AU02:f=>[0,60,120,180,240,300].map(r=>`<ellipse cx="50" cy="40" rx="6" ry="12" fill="#ff5ca8" stroke="${f}" transform="rotate(${r} 50 52)"/>`).join('')+`<circle cx="50" cy="52" r="6" fill="#2b2bff"/>`+txt(80,6,'BLOOM LOUD',f),
+AU02:f=>[0,60,120,180,240,300].map(r=>`<ellipse cx="50" cy="40" rx="6" ry="12" fill="#ff5ca8" stroke="${f}" transform="rotate(${r} 50 52)"/>`).join('')+`<circle cx="50" cy="52" r="6" fill="#2b2bff"/>`+txt(82,4.4,'BLOOM LOUD',f),
 AU03:f=>['EVOLVE','EVOLVE','EVOLVE'].map((t,i)=>txt(45+i*12,9,t,['#ffe45c',f,'#2b2bff'][i])).join(''),
 AU04:f=>[0,1,2,3].map(i=>`<path d="M30 ${40+i*7}q10-8 20 0t20 0" fill="none" stroke="${i%2?'#ff5ca8':f}" stroke-width="3"/>`).join('')+txt(76,7,'DREAM',f),
-AU05:f=>`<path d="M50 32l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="${f}"/>`+txt(81,5,'SPARK THEORY',f)};
-const tee=(c,back,id='AU01')=>{const f=['Black','Cobalt'].includes(c)?'#fff':'#17151c';return`<svg viewBox="0 0 100 110" role="img" aria-label="${c} tee ${back?'back':'front'}"><path fill="${HEX[c]}" stroke="#141218" stroke-width="1" d="M32 15L8 28l7 26 11-4v46h48V50l11 4 7-26-24-13Q50 ${back?19:29} 32 15Z"/>${back?txt(42,7,'AUREN',f):ART[id]?.(f)??''}</svg>`};
+AU05:f=>`<path d="M50 32l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="${f}"/>`+txt(82,4,'SPARK THEORY',f)};
+Object.assign(ART,{
+AU10:f=>[0,1,2].map(i=>`<path d="M26 ${44+i*7}h48" stroke="${['#ff5ca8','#2b2bff','#e8a400'][i]}" stroke-width="4"/>`).join('')+txt(76,9,'AUREN',f),
+AU11:f=>`<path d="M33 60a17 17 0 0 1 34 0Z" fill="#ff7a3d"/>`+[64,69,74].map(y=>`<path d="M33 ${y}h34" stroke="#ff5ca8" stroke-width="2"/>`).join('')+txt(84,6,'AUREN',f),
+AU12:f=>[...Array(16)].map((_,i)=>(i+(i>>2))%2?'':`<rect x="${34+i%4*8}" y="${38+(i>>2)*8}" width="8" height="8" fill="${f}"/>`).join('')+txt(80,8,'AUREN',f)});
+const tee=(c,back,id='AU01')=>{if(+id.slice(2)>5&&+id.slice(2)<10)return`<img loading="lazy" src="/img/${id}-${back?'b':'f'}.jpg" alt="${id} ${back?'back':'front'}">`;const f=['Black','Cobalt','Navy'].includes(c)?'#fff':'#17151c';return`<svg viewBox="0 0 100 110" role="img" aria-label="${c} tee ${back?'back':'front'}"><path fill="${HEX[c]}" stroke="#141218" stroke-width="1" d="M32 15L8 28l7 26 11-4v46h48V50l11 4 7-26-24-13Q50 ${back?19:29} 32 15Z"/>${back?txt(42,7,'AUREN',f):(+id.slice(2)<10?txt(30,4,'AUREN',f):'')+(ART[id]?.(f)??'')}</svg>`};
+const spin=(c,id)=>`<div class="spin"><div class="turn"><div>${tee(c,0,id)}</div><div class="rear">${tee(c,1,id)}</div></div></div>`;
 const api=async(u,b)=>{const r=await fetch(u,b&&{method:'POST',body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);return d};
 const store=()=>{const b=$('#bag');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');try{localStorage.cart=JSON.stringify(cart)}catch{}$('#bag').textContent=`Bag (${cart.reduce((a,l)=>a+l.qty,0)})`};
 const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
@@ -51,11 +56,11 @@ const show=h=>{$('#body').innerHTML=h;$('#dlg').open||$('#dlg').showModal()};
 function grid(){
  const v=i=>$('#'+i).value,order={new:(a,b)=>b.added-a.added,best:(a,b)=>b.sold-a.sold,lo:(a,b)=>a.price-b.price,hi:(a,b)=>b.price-a.price};
  const l=P.filter(p=>p.name.toLowerCase().includes(v('q').toLowerCase())&&(!v('col')||p.collection===v('col'))&&(!v('clr')||p.colors.includes(v('clr')))&&(!v('sz')||p.stock[v('sz')])&&(!v('max')||p.price<=v('max'))&&(!v('av')||Object.values(p.stock).some(n=>n))).sort(order[v('sort')]);
- $('#grid').innerHTML=l.map(p=>`<button class="card" data-id="${p.id}">${tee(p.colors[0],0,p.id)}<p>${p.name}<br>${money(p.price)}<br><small>${p.colors.join(', ')}</small></p></button>`).join('')||'No products match. Clear a filter.'}
+ $('#grid').innerHTML=l.map(p=>`<button class="card" data-id="${p.id}"><div class="pic"><div>${tee(p.colors[0],0,p.id)}</div><div class="bk">${tee(p.colors[0],1,p.id)}</div></div><p>${p.name}<br>${money(p.price)}<br><small>${p.colors.join(', ')}</small></p></button>`).join('')||'No products match. Clear a filter.'}
 function product(p){
- show(`<h2>${p.name}</h2><div class="row" id="pics" style="flex-wrap:nowrap"></div><p>${money(p.price)}<br>${p.desc}<br><small>${p.id}</small></p><div class="row"><select id="c" aria-label="Colour">${opts(p.colors)}</select><select id="s" aria-label="Size">${opts(S.filter(s=>p.stock[s]))}</select><input id="n" type="number" min="1" value="1" aria-label="Quantity" style="width:5em"></div><p id="st"></p><div class="row"><button id="add">Add to bag</button><button id="buy" class="solid">Buy now</button></div>`);
- const paint=()=>{$('#pics').innerHTML=tee($('#c').value,0,p.id)+tee($('#c').value,1,p.id);$('#st').textContent=$('#s').value?p.stock[$('#s').value]+' in stock':'Sold out'};
- $('#c').onchange=$('#s').onchange=paint;paint();
+ show(`<h2>${p.name}</h2><div id="pics"></div><p><small>Drag to spin. Tap Zoom for detail.</small> <button id="zoom">Zoom</button></p><p>${money(p.price)}<br>${p.desc}<br><small>${p.id}</small></p><div class="row"><select id="c" aria-label="Colour">${opts(p.colors)}</select><select id="s" aria-label="Size">${opts(S.filter(s=>p.stock[s]))}</select><input id="n" type="number" min="1" value="1" aria-label="Quantity" style="width:5em"></div><p id="st"></p><div class="row"><button id="add">Add to bag</button><button id="buy" class="solid">Buy now</button></div>`);
+ const paint=()=>{$('#pics').innerHTML=spin($('#c').value,p.id);$('#st').textContent=$('#s').value?p.stock[$('#s').value]+' in stock':'Sold out'};
+ $('#c').onchange=$('#s').onchange=paint;paint();$('#zoom').onclick=()=>$('#pics').classList.toggle('big');$('#pics').classList.remove('big');
  const add=()=>{const size=$('#s').value,color=$('#c').value,qty=+$('#n').value;if(!size||!Number.isInteger(qty)||qty<1)return;
   const l=cart.find(l=>l.id===p.id&&l.size===size&&l.color===color),have=cart.filter(l=>l.id===p.id&&l.size===size).reduce((a,l)=>a+l.qty,0);
   if(have+qty>p.stock[size]){$('#st').textContent='Not enough stock.';return}
@@ -87,8 +92,15 @@ $('#grid').onclick=e=>{const c=e.target.closest('.card');c&&product(P.find(p=>p.
 $('#body').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i!==undefined){cart.splice(i,1);store();bag()}});
 $('#body').addEventListener('change',e=>{const i=e.target.dataset.q;if(i!==undefined){cart[i].qty=Math.max(1,Math.floor(+e.target.value)||1);store();bag()}});
 $('#news').onsubmit=async e=>{e.preventDefault();const s=e.target.querySelector('span');try{await api('/api/subscribe',{email:e.target.querySelector('input').value});s.textContent='You’re subscribed.';e.target.reset()}catch(x){s.textContent=x.message}};
-const hero=$('#hero div');hero.innerHTML=tee('Butter',0,'AU02');
-$('header').onpointermove=e=>hero.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*30}deg) rotateX(${(.5-e.clientY/innerHeight)*16}deg)`;
+const hero=$('#hero div');hero.innerHTML=spin('Navy','AU06');
+let drag,x=0;
+addEventListener('pointerdown',e=>{drag=e.target.closest('.spin');x=e.clientX});
+addEventListener('pointermove',e=>{if(drag){drag.a=(drag.a||0)+(e.clientX-x)*.8;x=e.clientX}
+ const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`}});
+addEventListener('pointerup',()=>drag=null);addEventListener('pointercancel',()=>drag=null);
+$('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');c&&(c.style.transform='')});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function turn(){document.querySelectorAll('.spin').forEach(s=>{if(s!==drag&&!still)s.a=(s.a||0)+.5;s.firstChild.style.transform=`rotateY(${s.a||0}deg)`});requestAnimationFrame(turn)})();
 $('.tape div').textContent='DREAM ✦ CREATE ✦ EVOLVE ✦ '.repeat(12);
 const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
 </script></body></html>

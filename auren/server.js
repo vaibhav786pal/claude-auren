@@ -2,7 +2,7 @@ const http=require('http'),fs=require('fs'),crypto=require('crypto');
 const {PORT=3000,RAZORPAY_KEY_ID:KEY,RAZORPAY_KEY_SECRET:SECRET,COD_ENABLED='true'}=process.env;
 const S=['S','M','L','XL','XXL'];
 // Sample catalogue: replace with real products. Prices in rupees.
-const P=[['AU01','Orbit Club Tee',1299,'Cosmos',['Cobalt','Black'],90],['AU02','Bloom Loud Tee',1599,'Bloom',['Butter','Lilac'],70],['AU03','Evolve Stack Tee',1799,'Signal',['Black','Pink'],95],['AU04','Dream Waves Tee',1499,'Cosmos',['Lilac','Cobalt'],60],['AU05','Spark Theory Tee',1699,'Signal',['Pink','Butter'],80]]
+const P=[['AU01','Orbit Club Tee',1299,'Cosmos',['Cobalt','Black'],90],['AU02','Bloom Loud Tee',1599,'Bloom',['Butter','Lilac'],70],['AU03','Evolve Stack Tee',1799,'Signal',['Black','Pink'],95],['AU04','Dream Waves Tee',1499,'Cosmos',['Lilac','Cobalt'],60],['AU05','Spark Theory Tee',1699,'Signal',['Pink','Butter'],80],['AU06','Celestial Web Tee',1899,'Signature',['Navy'],99],['AU07','Not AI Tee',1799,'Signature',['Sky Blue'],97],['AU08','Break The Rules Tee',1899,'Signature',['Cream'],98],['AU09','Love Of My Life Tee',1699,'Signature',['Sky Blue'],96],['AU10','Auren Racer Tee',1499,'Signal',['Black','Cream'],75],['AU11','Auren Sunset Tee',1599,'Cosmos',['Cream','Navy'],72],['AU12','Auren Checker Tee',1499,'Bloom',['Lilac','Black'],68]]
 .map(([id,name,price,collection,colors,sold],i)=>({id,name,price,collection,colors,sold,added:i,desc:'Oversized fit, dropped shoulders, original AUREN graphic.',stock:Object.fromEntries(S.map(s=>[s,s==='XXL'&&i%2?0:10]))}));
 let db={orders:[],subs:[],stock:{}};
 try{db=JSON.parse(fs.readFileSync('data.json'))}catch(e){if(e.code!=='ENOENT')throw e}
@@ -53,6 +53,7 @@ const api={
 http.createServer(async(req,res)=>{
  const send=(code,body,type='application/json')=>{res.writeHead(code,{'content-type':type});res.end(body)};
  const path=req.url.split('?')[0],h=api[req.method+' '+path];
+ if(/^\/img\/[\w-]+\.jpg$/.test(path))return fs.readFile(__dirname+'/public'+path,(e,d)=>e?send(404,'{}'):send(200,d,'image/jpeg'));
  if(!h)return path==='/'?send(200,fs.readFileSync(__dirname+'/public/index.html'),'text/html; charset=utf-8'):send(404,'{}');
  try{let raw='';for await(const c of req){raw+=c;if(raw.length>1e4)return send(413,'{}')}
   send(200,JSON.stringify(await h(raw?JSON.parse(raw):{})))}
